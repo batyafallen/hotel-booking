@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои бронирования - BookStay</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .bookings-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .bookings-header {
+            margin-bottom: 30px;
+        }
+        .bookings-header h1 {
+            font-size: 32px;
+            color: #1e293b;
+        }
+        .bookings-header p {
+            color: #64748b;
+            margin-top: 8px;
+        }
+        .empty-bookings {
+            text-align: center;
+            padding: 80px 20px;
+            background: white;
+            border-radius: 32px;
+        }
+        .empty-bookings i {
+            font-size: 80px;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+        .empty-bookings h3 {
+            font-size: 24px;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+        .empty-bookings p {
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+        .bookings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        .booking-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: 0.2s;
+        }
+        .booking-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+        .booking-img {
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 56px;
+            background: linear-gradient(135deg, #e2e8f0, #f1f5f9);
+        }
+        .booking-info {
+            padding: 20px;
+        }
+        .booking-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .booking-details {
+            color: #64748b;
+            font-size: 14px;
+            margin: 8px 0;
+        }
+        .booking-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2563eb;
+            margin: 12px 0;
+        }
+        .booking-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        .cancel-btn {
+            flex: 1;
+            padding: 10px;
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .cancel-btn:hover {
+            background: #fecaca;
+        }
+        .view-btn {
+            flex: 1;
+            padding: 10px;
+            background: #f1f5f9;
+            color: #1e293b;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .view-btn:hover {
+            background: #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ПАНЕЛЬ ИНСТРУМЕНТОВ -->
+<div class="toolbar">
+    <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer;">🏠 BookStay</div>
+    <div class="toolbar-buttons">
+        <button class="tool-btn" onclick="window.location.href='index.html'"><i class="fas fa-home"></i> Главная</button>
+        <button class="tool-btn" id="helpBtn"><i class="fas fa-question-circle"></i> Справка</button>
+        <button class="tool-btn" onclick="window.location.href='bookings.html'"><i class="fas fa-calendar-check"></i> Бронирования</button>
+    </div>
+    <div class="profile" onclick="window.location.href='profile.html'">
+        <i class="fas fa-user-circle"></i>
+        <span>Профиль</span>
+    </div>
+</div>
+
+<div class="bookings-container">
+    <div class="bookings-header">
+        <h1><i class="fas fa-calendar-check"></i> Мои бронирования</h1>
+        <p>Управляйте своими бронированиями жилья</p>
+    </div>
+    <div id="bookingsList"></div>
+</div>
+
+<footer>
+    <div class="footer-content">
+        <div>
+            <h4>BookStay</h4>
+            <p>Бронирование жилья с 2015 года</p>
+            <p class="age-info"><i class="fas fa-users"></i> Аудитория: 18–55 лет | Основная: 25–40 лет</p>
+        </div>
+        <div>
+            <h4>Контакты</h4>
+            <p>support@bookstay.com</p>
+            <p>+7 (800) 555-33-22</p>
+        </div>
+        <div>
+            <h4>Мы в соцсетях</h4>
+            <div class="social-icons">
+                <i class="fab fa-telegram"></i>
+                <i class="fab fa-vk"></i>
+                <i class="fab fa-instagram"></i>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+    function renderBookings() {
+        const bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+        const container = document.getElementById("bookingsList");
+        
+        if (bookings.length === 0) {
+            container.innerHTML = `
+                <div class="empty-bookings">
+                    <i class="fas fa-calendar-times"></i>
+                    <h3>У вас пока нет бронирований</h3>
+                    <p>Начните исследовать жильё и забронируйте первый вариант!</p>
+                    <button class="save-btn" onclick="window.location.href='index.html'" style="background:#2563eb; color:white; padding:12px 30px; border:none; border-radius:40px; cursor:pointer;">
+                        <i class="fas fa-search"></i> Найти жильё
+                    </button>
+                </div>
+            `;
+            return;
+        }
+        
+        container.innerHTML = `
+            <div class="bookings-grid">
+                ${bookings.map(booking => `
+                    <div class="booking-card">
+                        <div class="booking-img">${booking.img}</div>
+                        <div class="booking-info">
+                            <div class="booking-title">${booking.name}</div>
+                            <div class="booking-details"><i class="fas fa-map-marker-alt"></i> ${booking.location}</div>
+                            <div class="booking-details"><i class="fas fa-star"></i> Рейтинг: ${booking.rating}</div>
+                            <div class="booking-price">${booking.price.toLocaleString()} ₽ / ночь</div>
+                            <div class="booking-actions">
+                                <button class="view-btn" onclick="viewRoom(${booking.id})"><i class="fas fa-eye"></i> Подробнее</button>
+                                <button class="cancel-btn" onclick="cancelBooking(${booking.id})"><i class="fas fa-trash"></i> Отменить</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+    }
+    
+    function viewRoom(id) {
+        const room = rooms.find(r => r.id === id);
+        alert(`🏨 ${room.name}\n📍 ${room.location}\n💰 ${room.price.toLocaleString()} ₽/ночь\n⭐ Рейтинг: ${room.rating}\n📝 ${room.description}`);
+    }
+    
+    function cancelBooking(id) {
+        if (confirm("Вы уверены, что хотите отменить бронирование?")) {
+            let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+            bookings = bookings.filter(b => b.id !== id);
+            localStorage.setItem("bookings", JSON.stringify(bookings));
+            renderBookings();
+            alert("❌ Бронирование отменено");
+        }
+    }
+    
+    function openHelp() {
+        const modal = document.createElement("div");
+        modal.style.cssText = `position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000; display:flex; align-items:center; justify-content:center;`;
+        modal.innerHTML = `
+            <div style="background:white; border-radius:28px; max-width:400px; width:90%; padding:25px;">
+                <h2><i class="fas fa-life-ring"></i> Справка</h2>
+                <p><strong>Бронирования:</strong> Здесь отображаются все забронированные вами отели</p>
+                <p><strong>Отмена брони:</strong> Нажмите "Отменить" для удаления бронирования</p>
+                <p><strong>Возрастная аудитория:</strong> 18–55 лет</p>
+                <button onclick="this.closest('div').parentElement.remove()" style="background:#2563eb; color:white; border:none; padding:12px; border-radius:40px; width:100%; margin-top:15px;">Закрыть</button>
+            </div>
+        `;
+        document.body.appendChild(modal);
+    }
+    
+    document.getElementById("helpBtn")?.addEventListener("click", openHelp);
+    document.addEventListener("DOMContentLoaded", renderBookings);
+    
+    // ========== ПЛАВАЮЩАЯ КНОПКА СПРАВКИ (обёрнуто в DOMContentLoaded) ==========
+    document.addEventListener("DOMContentLoaded", function() {
+        const helpFab = document.getElementById("helpFab");
+        const helpCenter = document.getElementById("helpCenter");
+        const helpClose = document.getElementById("helpClose");
+
+        if (helpFab) {
+            helpFab.addEventListener("click", () => {
+                helpCenter.classList.toggle("active");
+            });
+        }
+
+        if (helpClose) {
+            helpClose.addEventListener("click", () => {
+                helpCenter.classList.remove("active");
+            });
+        }
+
+        const helpTabs = document.querySelectorAll(".help-tab");
+        const helpPanes = document.querySelectorAll(".help-pane");
+
+        helpTabs.forEach(tab => {
+            tab.addEventListener("click", () => {
+                const tabId = tab.getAttribute("data-tab");
+                helpTabs.forEach(t => t.classList.remove("active"));
+                tab.classList.add("active");
+                helpPanes.forEach(pane => pane.classList.remove("active"));
+                document.getElementById(tabId).classList.add("active");
+            });
+        });
+
+        document.addEventListener("click", (e) => {
+            if (helpCenter && helpFab) {
+                if (!helpCenter.contains(e.target) && !helpFab.contains(e.target) && helpCenter.classList.contains("active")) {
+                    helpCenter.classList.remove("active");
+                }
+            }
+        });
+    });
+</script>
+
+<!-- ПЛАВАЮЩАЯ КНОПКА СПРАВКИ -->
+<div class="help-fab" id="helpFab">
+    <i class="fas fa-question"></i>
+</div>
+
+<!-- СПРАВОЧНЫЙ ЦЕНТР -->
+<div class="help-center" id="helpCenter">
+    <div class="help-header">
+        <h3><i class="fas fa-life-ring"></i> Справочный центр</h3>
+        <button class="help-close" id="helpClose">&times;</button>
+    </div>
+    <div class="help-tabs">
+        <button class="help-tab active" data-tab="videos">🎥 Видео</button>
+        <button class="help-tab" data-tab="faq">❓ FAQ</button>
+        <button class="help-tab" data-tab="age">👥 О нас</button>
+    </div>
+    <div class="help-content">
+        <!-- Вкладка Видео -->
+        <div class="help-pane active" id="videos">
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Как забронировать отель" frameborder="0" allowfullscreen></iframe>
+                <div class="video-title">📹 Как забронировать отель на BookStay</div>
+            </div>
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/SnJz7l7CkxE" title="Поиск и фильтры" frameborder="0" allowfullscreen></iframe>
+                <div class="video-title">🔍 Как пользоваться поиском и фильтрами</div>
+            </div>
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/9bZkp7q19f0" title="Управление бронированиями" frameborder="0" allowfullscreen></iframe>
+                <div class="video-title">📋 Как управлять бронированиями</div>
+            </div>
+        </div>
+        
+        <!-- Вкладка FAQ -->
+        <div class="help-pane" id="faq">
+            <div class="faq-item">
+                <div class="faq-question" onclick="this.nextElementSibling.classList.toggle('show')">
+                    <span>❓ Как забронировать жильё?</span>
+                    <span>▼</span>
+                </div>
+                <div class="faq-answer">Нажмите на карточку отеля, затем кнопку "Забронировать сейчас".</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="this.nextElementSibling.classList.toggle('show')">
+                    <span>❓ Как отменить бронирование?</span>
+                    <span>▼</span>
+                </div>
+                <div class="faq-answer">Перейдите в "Бронирования" → нажмите "Отменить" у нужного отеля.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="this.nextElementSibling.classList.toggle('show')">
+                    <span>❓ Как изменить данные профиля?</span>
+                    <span>▼</span>
+                </div>
+                <div class="faq-answer">Перейдите в "Профиль" → измените поля → нажмите "Сохранить".</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="this.nextElementSibling.classList.toggle('show')">
+                    <span>❓ Как пользоваться фильтрами?</span>
+                    <span>▼</span>
+                </div>
+                <div class="faq-answer">Выберите тип жилья, цену и рейтинг — результаты обновятся автоматически.</div>
+            </div>
+        </div>
+        
+        <!-- Вкладка О нас / Возраст -->
+        <div class="help-pane" id="age">
+            <div class="age-card">
+                <h4><i class="fas fa-users"></i> Наша аудитория</h4>
+                <p><strong>18–55 лет</strong> — основная целевая группа</p>
+                <p><strong>25–40 лет</strong> — ядро аудитории (работающие путешественники)</p>
+                <p><strong>40+ лет</strong> — ценят понятную навигацию и справку</p>
+            </div>
+            <div class="age-card">
+                <h4><i class="fas fa-star"></i> Почему выбирают нас</h4>
+                <p>✓ Более 10 000 объектов</p>
+                <p>✓ Лучшие цены</p>
+                <p>✓ Поддержка 24/7</p>
+                <p>✓ Бесплатная отмена брони</p>
+            </div>
+            <div class="age-card">
+                <h4><i class="fas fa-envelope"></i> Контакты</h4>
+                <p>Email: support@bookstay.com</p>
+                <p>Телефон: +7 (800) 555-33-22</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

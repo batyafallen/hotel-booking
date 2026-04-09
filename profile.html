@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой профиль - BookStay</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .profile-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .profile-card {
+            background: white;
+            border-radius: 32px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+        }
+        .profile-info h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        .profile-info p {
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+        .profile-stats {
+            display: flex;
+            gap: 30px;
+            margin: 30px 0;
+            padding: 20px 0;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2563eb;
+        }
+        .stat-label {
+            font-size: 14px;
+            color: #64748b;
+            margin-top: 5px;
+        }
+        .profile-form {
+            margin-top: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #1e293b;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+        .save-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .save-btn:hover {
+            background: #1d4ed8;
+        }
+        .age-badge {
+            display: inline-block;
+            background: #f1f5f9;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            color: #475569;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ПАНЕЛЬ ИНСТРУМЕНТОВ -->
+<div class="toolbar">
+    <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer;">🏠 BookStay</div>
+    <div class="toolbar-buttons">
+        <button class="tool-btn" onclick="window.location.href='index.html'"><i class="fas fa-home"></i> Главная</button>
+        <button class="tool-btn" id="helpBtn"><i class="fas fa-question-circle"></i> Справка</button>
+        <button class="tool-btn" onclick="window.location.href='bookings.html'"><i class="fas fa-calendar-check"></i> Бронирования</button>
+    </div>
+    <div class="profile" onclick="window.location.href='profile.html'">
+        <i class="fas fa-user-circle"></i>
+        <span>Профиль</span>
+    </div>
+</div>
+
+<div class="profile-container">
+    <div class="profile-card">
+        <div class="profile-header">
+            <div class="profile-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="profile-info">
+                <h1 id="userName">Александр Петров</h1>
+                <p><i class="fas fa-envelope"></i> alex@example.com</p>
+                <p><i class="fas fa-phone"></i> +7 (912) 345-67-89</p>
+                <span class="age-badge"><i class="fas fa-users"></i> Возрастная группа: 25-40 лет</span>
+            </div>
+        </div>
+
+        <div class="profile-stats">
+            <div class="stat">
+                <div class="stat-value" id="bookingsCount">0</div>
+                <div class="stat-label">Бронирований</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">3</div>
+                <div class="stat-label">Года с нами</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">4.8</div>
+                <div class="stat-label">Рейтинг</div>
+            </div>
+        </div>
+
+        <div class="profile-form">
+            <h3 style="margin-bottom: 20px;"><i class="fas fa-edit"></i> Редактировать профиль</h3>
+            <div class="form-group">
+                <label>Имя и фамилия</label>
+                <input type="text" id="fullName" value="Александр Петров">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="email" value="alex@example.com">
+            </div>
+            <div class="form-group">
+                <label>Телефон</label>
+                <input type="tel" id="phone" value="+7 (912) 345-67-89">
+            </div>
+            <button class="save-btn" onclick="saveProfile()"><i class="fas fa-save"></i> Сохранить изменения</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-content">
+        <div>
+            <h4>BookStay</h4>
+            <p>Бронирование жилья с 2015 года</p>
+            <p class="age-info"><i class="fas fa-users"></i> Аудитория: 18–55 лет | Основная: 25–40 лет</p>
+        </div>
+        <div>
+            <h4>Контакты</h4>
+            <p>support@bookstay.com</p>
+            <p>+7 (800) 555-33-22</p>
+        </div>
+        <div>
+            <h4>Мы в соцсетях</h4>
+            <div class="social-icons">
+                <i class="fab fa-telegram"></i>
+                <i class="fab fa-vk"></i>
+                <i class="fab fa-instagram"></i>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+    // Загрузка данных профиля из localStorage
+    function loadProfile() {
+        const profile = JSON.parse(localStorage.getItem("profile")) || {
+            name: "Александр Петров",
+            email: "alex@example.com",
+            phone: "+7 (912) 345-67-89"
+        };
+        document.getElementById("fullName").value = profile.name;
+        document.getElementById("email").value = profile.email;
+        document.getElementById("phone").value = profile.phone;
+        document.getElementById("userName").innerText = profile.name;
+        
+        const bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+        document.getElementById("bookingsCount").innerText = bookings.length;
+    }
+    
+    function saveProfile() {
+        const profile = {
+            name: document.getElementById("fullName").value,
+            email: document.getElementById("email").value,
+            phone: document.getElementById("phone").value
+        };
+        localStorage.setItem("profile", JSON.stringify(profile));
+        document.getElementById("userName").innerText = profile.name;
+        alert("✅ Профиль успешно сохранён!");
+    }
+    
+    function openHelp() {
+        const modal = document.createElement("div");
+        modal.style.cssText = `position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000; display:flex; align-items:center; justify-content:center;`;
+        modal.innerHTML = `
+            <div style="background:white; border-radius:28px; max-width:400px; width:90%; padding:25px;">
+                <h2><i class="fas fa-life-ring"></i> Справка</h2>
+                <p><strong>Профиль:</strong> Здесь вы можете изменить свои данные</p>
+                <p><strong>Возрастная аудитория:</strong> 18–55 лет</p>
+                <button onclick="this.closest('div').parentElement.remove()" style="background:#2563eb; color:white; border:none; padding:12px; border-radius:40px; width:100%; margin-top:15px;">Закрыть</button>
+            </div>
+        `;
+        document.body.appendChild(modal);
+    }
+    
+    document.getElementById("helpBtn")?.addEventListener("click", openHelp);
+    document.addEventListener("DOMContentLoaded", loadProfile);
+    document.getElementById("bookingsBtn")?.addEventListener("click", () => {
+        window.location.href = "bookings.html";
+    });
+    
+    // ========== ПЛАВАЮЩАЯ КНОПКА СПРАВКИ ==========
+    document.addEventListener("DOMContentLoaded", function() {
+        const helpFab = document.getElementById("helpFab");
+        const helpCenter = document.getElementById("helpCenter");
+        const helpClose = document.getElementById("helpClose");
+
+        if (helpFab) {
+            helpFab.addEventListener("click", () => {
+                helpCenter.classList.toggle("active");
+            });
+        }
+
+        if (helpClose) {
+            helpClose.addEventListener("click", () => {
+                helpCenter.classList.remove("active");
+            });
+        }
+
+        const helpTabs = document.querySelectorAll(".help-tab");
+        const helpPanes = document.querySelectorAll(".help-pane");
+
+        helpTabs.forEach(tab => {
+            tab.addEventListener("click", () => {
+                const tabId = tab.getAttribute("data-tab");
+                helpTabs.forEach(t => t.classList.remove("active"));
+                tab.classList.add("active");
+                helpPanes.forEach(pane => pane.classList.remove("active"));
+                document.getElementById(tabId).classList.add("active");
+            });
+        });
+
+        document.addEventListener("click", (e) => {
+            if (helpCenter && helpFab) {
+                if (!helpCenter.contains(e.target) && !helpFab.contains(e.target) && helpCenter.classList.contains("active")) {
+                    helpCenter.classList.remove("active");
+                }
+            }
+        });
+    });
+</script>
+
+<!-- ПЛАВАЮЩАЯ КНОПКА СПРАВКИ -->
+<div class="help-fab" id="helpFab">
+    <i class="fas fa-question"></i>
+</div>
+
+<!-- СПРАВОЧНЫЙ ЦЕНТР -->
+<div class="help-center" id="helpCenter">
+    <div class="help-header">
+        <h3><i class="fas fa-life-ring"></i> Справочный центр</h3>
+        <button class="help-close" id="helpClose">&times;</button>
+    </div>
+    <div class="help-tabs">
+        <button class="help-tab active" data-tab="videos">🎥 Видео</button>
+        <button class="help-tab" data-tab="faq">❓ FAQ</button>
+        <button class="help-tab" data-tab="age">👥 О нас</button>
+    </div>
+    <div class="help-content">
+        <!-- Вкладка Видео -->
+        <div class="help-pane active" id="videos">
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Как забронировать отель" frameborder="0" allowfullscreen></iframe>
+                <div class="video-title">📹 Как забронировать отель на BookStay</div>
+            </div>
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/SnJz7l7CkxE" title="Поиск и фильтры" frameborder="0" allowfullscreen></iframe>
+                <div class="video-title">🔍 Как пользоваться поиском и фильтрами</div>
+            </div>
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/9bZkp7q19f0" title="Управление бронированиями" frameborder="0" allowfullscreen></iframe>
+                <div class="video-title">📋 Как управлять бронированиями</div>
+            </div>
+        </div>
+        
+        <!-- Вкладка FAQ -->
+        <div class="help-pane" id="faq">
+            <div class="faq-item">
+                <div class="faq-question" onclick="this.nextElementSibling.classList.toggle('show')">
+                    <span>❓ Как забронировать жильё?</span>
+                    <span>▼</span>
+                </div>
+                <div class="faq-answer">Нажмите на карточку отеля, затем кнопку "Забронировать сейчас".</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="this.nextElementSibling.classList.toggle('show')">
+                    <span>❓ Как отменить бронирование?</span>
+                    <span>▼</span>
+                </div>
+                <div class="faq-answer">Перейдите в "Бронирования" → нажмите "Отменить" у нужного отеля.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="this.nextElementSibling.classList.toggle('show')">
+                    <span>❓ Как изменить данные профиля?</span>
+                    <span>▼</span>
+                </div>
+                <div class="faq-answer">Перейдите в "Профиль" → измените поля → нажмите "Сохранить".</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="this.nextElementSibling.classList.toggle('show')">
+                    <span>❓ Как пользоваться фильтрами?</span>
+                    <span>▼</span>
+                </div>
+                <div class="faq-answer">Выберите тип жилья, цену и рейтинг — результаты обновятся автоматически.</div>
+            </div>
+        </div>
+        
+        <!-- Вкладка О нас / Возраст -->
+        <div class="help-pane" id="age">
+            <div class="age-card">
+                <h4><i class="fas fa-users"></i> Наша аудитория</h4>
+                <p><strong>18–55 лет</strong> — основная целевая группа</p>
+                <p><strong>25–40 лет</strong> — ядро аудитории (работающие путешественники)</p>
+                <p><strong>40+ лет</strong> — ценят понятную навигацию и справку</p>
+            </div>
+            <div class="age-card">
+                <h4><i class="fas fa-star"></i> Почему выбирают нас</h4>
+                <p>✓ Более 10 000 объектов</p>
+                <p>✓ Лучшие цены</p>
+                <p>✓ Поддержка 24/7</p>
+                <p>✓ Бесплатная отмена брони</p>
+            </div>
+            <div class="age-card">
+                <h4><i class="fas fa-envelope"></i> Контакты</h4>
+                <p>Email: support@bookstay.com</p>
+                <p>Телефон: +7 (800) 555-33-22</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
